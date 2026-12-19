@@ -1,0 +1,553 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Oyatulloh The analyst Portfolio</title>
+ <meta name="google-site-verification" content="3DRxnO-rwTplM1qELnUGVRshSRJmJQ_T5hYye1b3rwE" />
+
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+
+		<!-- ClassicModels project styles  -->
+		<style>
+			.classicmodels-project .cm-info {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 1.5rem;
+				margin: 2rem 0;
+			}
+
+			.classicmodels-project .cm-card {
+				padding: 1.75rem;
+				border: 1px solid rgba(160, 160, 160, 0.3);
+				border-radius: 8px;
+				display: flex;
+				flex-direction: column;
+				text-align: left;
+			}
+
+			.classicmodels-project .cm-card h3 { margin-bottom: 0.75rem; }
+			.classicmodels-project .cm-card p  { text-align: left; }
+			.classicmodels-project .cm-card ul { margin-bottom: 1.5rem; text-align: left; }
+			.classicmodels-project .cm-card .button { margin-top: auto; align-self: flex-start; }
+
+			/* 2 x 2 gallery */
+			.cm-gallery {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 1.25rem;
+			}
+
+			.cm-shot {
+				position: relative;
+				display: block;
+				border: 0 !important;
+				border-radius: 8px;
+				overflow: hidden;
+				aspect-ratio: 16 / 9;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+				transition: transform 0.25s ease, box-shadow 0.25s ease;
+			}
+
+			.cm-shot img {
+				display: block;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: transform 0.4s ease;
+			}
+
+			.cm-shot:hover {
+				transform: translateY(-4px);
+				box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+			}
+			.cm-shot:hover img { transform: scale(1.03); }
+
+			.cm-label {
+				position: absolute;
+				left: 0; right: 0; bottom: 0;
+				padding: 1.6rem 1rem 0.7rem;
+				color: #fff;
+				font-size: 0.85rem;
+				letter-spacing: 0.05em;
+				text-align: left;
+				background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+			}
+
+			/* Lightbox */
+			.cm-lightbox {
+				position: fixed;
+				top: 0; right: 0; bottom: 0; left: 0;
+				z-index: 100000;
+				display: none;
+				align-items: center;
+				justify-content: center;
+				background: rgba(10, 14, 20, 0.92);
+			}
+			.cm-lightbox.open { display: flex; }
+
+			.cm-lightbox figure { margin: 0; text-align: center; }
+			.cm-lightbox img {
+				max-width: 88vw;
+				max-height: 82vh;
+				border-radius: 6px;
+				box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+			}
+			.cm-lightbox figcaption {
+				margin-top: 0.8rem;
+				color: #fff;
+				font-size: 0.9rem;
+				letter-spacing: 0.05em;
+			}
+
+			.cm-lightbox button,
+			.cm-lightbox button:hover,
+			.cm-lightbox button:active {
+				position: absolute;
+				height: auto;
+				line-height: 1;
+				background: none;
+				border: 0;
+				border-radius: 0;
+				color: #fff;
+				cursor: pointer;
+				box-shadow: none;
+			}
+			.cm-lightbox button { opacity: 0.75; transition: opacity 0.2s; }
+			.cm-lightbox button:hover { opacity: 1; }
+			.cm-close { top: 1rem; right: 1.5rem; font-size: 2.5rem; padding: 0; }
+			.cm-nav   { top: 50%; transform: translateY(-50%); font-size: 2.2rem; padding: 1rem; }
+			.cm-prev  { left: 0.5rem; }
+			.cm-next  { right: 0.5rem; }
+
+			/* Dashboard carousel (big, centered under the two cards) */
+			.cmx-viewer {
+				width: 100%;
+				max-width: 68rem;
+				margin: 0 auto;
+				outline: none;
+			}
+
+			.cmx-frame {
+				position: relative;
+				aspect-ratio: 16 / 9;
+				overflow: hidden;
+				border-radius: 8px;
+				background: #fff;
+				box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+				cursor: pointer;
+			}
+
+			.cmx-slide {
+				position: absolute;
+				top: 0; right: 0; bottom: 0; left: 0;
+				margin: 0;
+				opacity: 0;
+				transition: opacity 0.35s ease;
+				pointer-events: none;
+			}
+			.cmx-slide.is-active { opacity: 1; }
+			.cmx-slide img {
+				display: block;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+
+			.cmx-viewer .cmx-arrow,
+			.cmx-viewer .cmx-arrow:hover,
+			.cmx-viewer .cmx-arrow:active {
+				position: absolute;
+				top: 50%;
+				transform: translateY(-50%);
+				width: 2.8rem;
+				height: 2.8rem;
+				min-width: 0;
+				padding: 0;
+				line-height: 2.8rem;
+				text-align: center;
+				font-size: 1.1rem;
+				color: #fff;
+				background: rgba(10, 14, 20, 0.55);
+				border: 0;
+				border-radius: 50%;
+				box-shadow: none;
+				cursor: pointer;
+			}
+			.cmx-viewer .cmx-arrow:hover { background: rgba(10, 14, 20, 0.8); }
+			.cmx-viewer .cmx-prev { left: 0.8rem; }
+			.cmx-viewer .cmx-next { right: 0.8rem; }
+
+			.cmx-bar {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+				flex-wrap: wrap;
+				margin-top: 0.8rem;
+				font-size: 0.9em;
+			}
+			.cmx-title { font-weight: 600; }
+			.cmx-full  { border-bottom: 0 !important; white-space: nowrap; }
+
+			.cmx-viewer .cmx-dot,
+			.cmx-viewer .cmx-dot:hover,
+			.cmx-viewer .cmx-dot:active {
+				display: inline-block;
+				width: 0.65rem;
+				height: 0.65rem;
+				min-width: 0;
+				margin: 0 0.25rem;
+				padding: 0;
+				line-height: 0;
+				border: 0;
+				border-radius: 50%;
+				background: rgba(160, 160, 160, 0.55);
+				box-shadow: none;
+				cursor: pointer;
+			}
+			.cmx-viewer .cmx-dot.is-active { background: #4e729a; }
+
+			/* Mobile */
+			@media (max-width: 736px) {
+				.classicmodels-project .cm-info,
+				.cm-gallery { grid-template-columns: 1fr; }
+				.cm-nav { font-size: 1.6rem; padding: 0.5rem; }
+				.cmx-viewer .cmx-arrow,
+				.cmx-viewer .cmx-arrow:hover,
+				.cmx-viewer .cmx-arrow:active { width: 2.2rem; height: 2.2rem; line-height: 2.2rem; font-size: 0.9rem; }
+			}
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper" class="fade-in"> 
+
+				<!-- Intro -->
+					<div id="intro">
+						<h1>Oyatulloh Mirzolimov <br /> Data Analyst</h1>
+						<p>Data analyst | SQL · Excel · Power BI. I look for the story behind the numbers.</p>
+						<ul class="actions">
+							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
+						</ul>
+					</div>
+
+				<!-- Header -->
+					<header id="header">
+						<a href="main.html" class="logo">Oyatulloh The analyst</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li class="active"><a href="main.html">Projects</a></li>
+							<li><a href="about.html">About</a></li>
+						</ul>
+						<ul class="icons">
+							<li><a href="https://t.me/moo_data" target="_blank" class="icon brands fa-telegram"><span class="label">Telegram</span></a></li>
+							<li><a href="https://www.instagram.com/tillomirzolimov" target="_blank" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+							<li><a href="https://github.com/Oyatillo77" target="_blank" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+							<li><a href="https://www.linkedin.com/in/oyatillo-mirzolimov-876504306" target="_blank" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+							<li><a href="https://mail.google.com/mail/?view=cm&to=tillomirzolimov@gmail.com" target="_blank" rel="noopener" class="icon" title="Email me on Gmail"><svg viewBox="0 0 24 24" style="width:1.1em; height:1.1em; fill:currentColor; vertical-align:-0.15em;" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg><span class="label">Gmail</span></a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Featured Project: ClassicModels -->
+							<article class="post featured classicmodels-project">
+								<header class="major">
+									<span class="date">December 2026</span>
+									<h2>ClassicModels – Business Performance Analysis</h2>
+									<p>
+										ClassicModels is a fictional company that sells scale model cars.
+										I used its database to practice a full analysis from start to finish:
+										cleaning the data in MySQL, answering business questions with SQL,
+										and building four Tableau dashboards. The question I kept coming back
+										to was where the profit actually comes from. The short answer: the USA
+										brings in about a third of it, and just two customers account for 14.3%.
+									</p>
+								</header>
+<!-- Dashboard carousel -->
+								<div class="cmx-viewer" tabindex="0" aria-roledescription="carousel" aria-label="Tableau dashboards">
+									<div class="cmx-frame" title="Click for the next dashboard">
+										<figure class="cmx-slide is-active" data-caption="Employee Analysis">
+											<img src="images/employees.png" alt="Employee Analysis Dashboard">
+										</figure>
+										<figure class="cmx-slide" data-caption="Customers Analysis">
+											<img src="images/customers.png" alt="Customer Analysis Dashboard">
+										</figure>
+										<figure class="cmx-slide" data-caption="Products Analysis">
+											<img src="images/products.png" alt="Product Analysis Dashboard">
+										</figure>
+										<figure class="cmx-slide" data-caption="Business Overview">
+											<img src="images/business-overview.png" alt="Business Overview Dashboard">
+										</figure>
+
+										<button type="button" class="cmx-arrow cmx-prev" aria-label="Previous dashboard">&#10094;</button>
+										<button type="button" class="cmx-arrow cmx-next" aria-label="Next dashboard">&#10095;</button>
+									</div>
+
+									<div class="cmx-bar">
+										<span class="cmx-title">Employee Analysis</span>
+										<span class="cmx-dots">
+											<button type="button" class="cmx-dot is-active" aria-label="Dashboard 1"></button>
+											<button type="button" class="cmx-dot" aria-label="Dashboard 2"></button>
+											<button type="button" class="cmx-dot" aria-label="Dashboard 3"></button>
+											<button type="button" class="cmx-dot" aria-label="Dashboard 4"></button>
+										</span>
+										<a class="cmx-full" href="images/employees.png" target="_blank" rel="noopener">Open full size</a>
+									</div>
+								</div>
+
+								<!-- Two info cards -->
+								<div class="cm-info">
+									<section class="cm-card">
+										<h3><i class="fas fa-database"></i> MySQL – Data Analysis</h3>
+										<p>
+											I worked through the database one topic at a time, using a staging
+											copy so the original data stayed untouched. Each question was
+											answered with joins, CTEs, aggregations and window functions
+											such as DENSE_RANK and LAG.
+										</p>
+										<ul>
+											<li>Customers: who buys the most and who owes money</li>
+											<li>Employees and offices: sales rep performance</li>
+											<li>Orders and profit over time</li>
+											<li>Products and countries: best sellers and stock vs. sales</li>
+										</ul>
+										<a href="https://github.com/Oyatillo77/classicmodels-sql-analysis"
+										   target="_blank" rel="noopener" class="button">
+											View SQL Code on GitHub
+										</a>
+									</section>
+
+									<section class="cm-card">
+										<h3><i class="fas fa-chart-bar"></i> Tableau – Interactive Dashboards</h3>
+										<p>
+											I turned the SQL results into four dashboards, each built around
+											one question. Every page has a year filter, so you can compare
+											2003, 2004 and 2005. Click the dashboard above to move to the next one.
+										</p>
+										<ul>
+											<li>Employees: 17 sales reps compared by profit and orders</li>
+											<li>Customers: top customers, credit limits and outstanding balances</li>
+											<li>Products: top sellers, profit and stock levels</li>
+											<li>Business Overview: $9.0M revenue, $3.6M profit, 39.9% margin</li>
+										</ul>
+										<a href="https://public.tableau.com/app/profile/oyatillo.mirzolimov"
+										   target="_blank" rel="noopener" class="button">
+											Explore on Tableau Public
+										</a>
+									</section>
+								</div>
+							</article>
+								
+
+						<!-- Featured Post -->
+							<article class="post featured">
+								<header class="major">
+									<span class="date">September 17, 2026</span>
+									<h2>Who Earns Over $50K? Income Analysis with SQL</h2>
+									<p>Which factors are linked to earning over $50K a year? I cleaned a 48K-row census dataset in MySQL (checked duplicates, 
+										handled missing values), then compared high-income rates across age, workclass, 
+										and marital status using CTEs and window functions. The biggest surprise: 
+										Private-sector workers are the largest group, yet only 21.8% of them earn
+										over $50K, compared to 55.4% of incorporated self-employed workers.</p>
+								</header>
+										<a href="images/adult-income-cover.svg" class="cm-shot" data-caption="Income Analysis">
+											<img src="images/adult-income-cover.svg" alt="Wooden blocks spelling EARN on rising stacks of coins" loading="lazy">
+											<span class="cm-label">Income Analysis</span>
+										</a>	
+										<ul class="actions special" style="margin-top: 1.5rem;"></ul>							
+									<ul class="actions special">
+									<li><a href="https://github.com/Oyatillo77/adults_income_data/blob/main/adult_income.sql" target="_blank" rel="noopener" class="button large">View on GitHub</a></li>
+								</ul>
+							</article>
+
+						<!-- Posts -->
+							<section class="posts">
+								<article>
+									<header>
+										<span class="date">October 29, 2026</span>
+										<h2>My First Excel Project: Tour Sales Dashboard</h2>
+									</header>
+									<a href="images/tour-sales-dashboard.jpg" class="cm-shot" data-caption="Excel dashboard">
+										<img src="images/tour-sales-dashboard.jpg" alt="Excel dashboard of tour package sales" loading="lazy">
+										<span class="cm-label">Excel dashboard </span>
+									</a>
+									<p>I analyzed 4,758 customers and 898 purchases (18.9% purchase rate) to find who buys tour packages.<span id="more1" style="display:none"> Key insight: The more follow-ups, the more sales: 12% after 1 contact vs 40% after 6. Young (18–30), single customers with a passport are the most likely to buy. Recommendation: Follow up 4–5 times and target young customers with a passport.</span></p>
+									<ul class="actions special">
+										<li><a href="#" class="button" onclick="var m=document.getElementById('more1'); var o=m.style.display!=='none'; m.style.display=o?'none':'block'; this.textContent=o?'Full Story':'Show Less'; return false;">Full Story</a></li>
+									</ul>
+								</article>
+								<article>
+									<header>
+										<span class="date">November 4, 2026</span>
+										<h2>My Power BI Project is done!</h2>
+									</header>
+										<a href="images/power-bi-survey-dashboard.jpg" class="cm-shot" data-caption="Power BI dashboard">
+										<img src="images/power-bi-survey-dashboard.jpg" alt="Power BI dashboard of a survey of 630 data professionals: countries, salaries, favorite languages and happiness" loading="lazy">
+										<span class="cm-label">Power BI dashboard </span>
+									</a>
+									<p>I built a survey dashboard from 630 data professionals. I cleaned the data first, then turned it into visuals.</p>
+									<div id="more2" style="display:none; margin-top:0.8em;">
+										<p>🔍 Insights:</p>
+										<ul>
+											<li>Most respondents live in the US, then India</li>
+											<li>Data Scientists earn the most</li>
+											<li>Python is the favorite language</li>
+											<li>People are happier with work/life balance (5.74/10) than with salary (4.76/10)</li>
+										</ul>
+									</div>
+									<ul class="actions special">
+										<li><a href="#" class="button" onclick="var m=document.getElementById('more2'); var o=m.style.display!=='none'; m.style.display=o?'none':'block'; this.textContent=o?'Full Story':'Show Less'; return false;">Full Story</a></li>
+									</ul>
+								</article>
+							</section>
+					</div>
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li>&copy; MOO</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+					</div>
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+		<!-- Lightbox for the other projects -->
+			<div id="lightbox" onclick="this.style.display='none'" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:99999; align-items:center; justify-content:center; cursor:zoom-out;">
+				<img id="lightboxImg" src="" alt="" style="max-width:96vw; max-height:94vh;" />
+			</div>
+			<script>
+			document.addEventListener('keydown', function(e) {
+				if (e.key === 'Escape') document.getElementById('lightbox').style.display = 'none';
+			});
+			</script>
+
+		<!-- Lightbox for ClassicModels dashboards -->
+			<div class="cm-lightbox" id="cmLightbox" aria-hidden="true">
+				<button type="button" class="cm-close" aria-label="Close">&times;</button>
+				<button type="button" class="cm-nav cm-prev" aria-label="Previous">&#10094;</button>
+				<figure>
+					<img src="" alt="">
+					<figcaption></figcaption>
+				</figure>
+				<button type="button" class="cm-nav cm-next" aria-label="Next">&#10095;</button>
+			</div>
+
+			<script>
+			(function () {
+				var shots = Array.prototype.slice.call(document.querySelectorAll('.cm-shot'));
+				var box = document.getElementById('cmLightbox');
+				if (!shots.length || !box) return;
+
+				var img = box.querySelector('img');
+				var cap = box.querySelector('figcaption');
+				var current = 0;
+
+				function show(i) {
+					current = (i + shots.length) % shots.length;
+					img.src = shots[current].getAttribute('href');
+					img.alt = shots[current].querySelector('img').alt;
+					cap.textContent = shots[current].dataset.caption;
+				}
+				function open(i) {
+					show(i);
+					box.classList.add('open');
+					box.setAttribute('aria-hidden', 'false');
+				}
+				function close() {
+					box.classList.remove('open');
+					box.setAttribute('aria-hidden', 'true');
+				}
+
+				shots.forEach(function (a, i) {
+					a.addEventListener('click', function (e) { e.preventDefault(); open(i); });
+				});
+
+				box.querySelector('.cm-close').addEventListener('click', close);
+				box.querySelector('.cm-prev').addEventListener('click', function () { show(current - 1); });
+				box.querySelector('.cm-next').addEventListener('click', function () { show(current + 1); });
+				box.addEventListener('click', function (e) { if (e.target === box) close(); });
+
+				document.addEventListener('keydown', function (e) {
+					if (!box.classList.contains('open')) return;
+					if (e.key === 'Escape') close();
+					if (e.key === 'ArrowLeft') show(current - 1);
+					if (e.key === 'ArrowRight') show(current + 1);
+				});
+			})();
+			</script>
+
+		<!-- ClassicModels dashboard carousel -->
+			<script>
+			(function () {
+				var viewer = document.querySelector('.cmx-viewer');
+				if (!viewer) return;
+
+				var frame  = viewer.querySelector('.cmx-frame');
+				var slides = Array.prototype.slice.call(viewer.querySelectorAll('.cmx-slide'));
+				var dots   = Array.prototype.slice.call(viewer.querySelectorAll('.cmx-dot'));
+				var title  = viewer.querySelector('.cmx-title');
+				var full   = viewer.querySelector('.cmx-full');
+				var current = 0;
+
+				function show(i) {
+					current = (i + slides.length) % slides.length;
+					slides.forEach(function (s, k) { s.classList.toggle('is-active', k === current); });
+					dots.forEach(function (d, k) { d.classList.toggle('is-active', k === current); });
+					title.textContent = slides[current].dataset.caption;
+					full.href = slides[current].querySelector('img').getAttribute('src');
+				}
+
+				// Click on the image = next dashboard
+				frame.addEventListener('click', function () { show(current + 1); });
+
+				// Arrows (do not trigger the frame click twice)
+				viewer.querySelector('.cmx-prev').addEventListener('click', function (e) { e.stopPropagation(); show(current - 1); });
+				viewer.querySelector('.cmx-next').addEventListener('click', function (e) { e.stopPropagation(); show(current + 1); });
+
+				// Dots
+				dots.forEach(function (d, k) {
+					d.addEventListener('click', function () { show(k); });
+				});
+
+				// Keyboard (when the carousel is focused)
+				viewer.addEventListener('keydown', function (e) {
+					if (e.key === 'ArrowLeft')  show(current - 1);
+					if (e.key === 'ArrowRight') show(current + 1);
+				});
+
+				// Swipe on phones
+				var startX = null;
+				frame.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+				frame.addEventListener('touchend', function (e) {
+					if (startX === null) return;
+					var dx = e.changedTouches[0].clientX - startX;
+					startX = null;
+					if (Math.abs(dx) > 40) {
+						show(dx < 0 ? current + 1 : current - 1);
+						e.preventDefault(); // swipe should not also fire the click
+					}
+				});
+			})();
+			</script>
+
+	</body>
+</html>
